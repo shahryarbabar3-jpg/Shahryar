@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>URL Shortener</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Simple URL Shortener</h2>
+
+  <input type="text" id="longUrl" placeholder="Enter your long URL"><br>
+
+  <button onclick="shortenUrl()">Shorten</button>
+
+  <p id="result"></p>
+
+  <script>
+    function shortenUrl() {
+      var url = document.getElementById("longUrl").value;
+      if(url === "") {
+        alert("Please enter a URL");
+        return;
+      }
+      var shortUrl = "https://short.ly/" + Math.random().toString(36).substring(7);
+      document.getElementById("result").innerHTML =
+        "Short URL: <br><a href='" + url + "' target='_blank'>" + shortUrl + "</a>";
+    }
+  </script>
+
+</body>
+</html>
